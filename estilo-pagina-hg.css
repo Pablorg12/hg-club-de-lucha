@@ -1,0 +1,149 @@
+/* Estilos personalizados para animaciones suaves y detalles de contraste */
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+.text-stroke {
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.15);
+    color: transparent;
+}
+/* Scrollbar personalizada */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #09090b;
+}
+::-webkit-scrollbar-thumb {
+    background: #27272e;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #dc2626;
+}
+
+/* =========================================================
+   ACTUALIZACIÓN VISUAL · superficies, texturas y huecos de foto
+   ========================================================= */
+
+/* Foco visible para teclado */
+:focus-visible {
+    outline: 2px solid #fbbf24;
+    outline-offset: 2px;
+}
+
+/* Respeta a quien desactiva las animaciones */
+@media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto !important; }
+}
+
+/* ---------- Superficies ---------- */
+/* Grano fino reutilizable (SVG inline, sin archivos externos) */
+:root {
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Hueso cálido: sección clara con texto oscuro (Disciplinas) */
+.surface-bone {
+    background-color: #ece6da;
+    background-image:
+        radial-gradient(900px 420px at 92% -8%, rgba(220, 38, 38, .08), transparent 60%),
+        radial-gradient(800px 380px at -8% 108%, rgba(245, 158, 11, .12), transparent 60%),
+        var(--grain);
+}
+/* Hueso más claro (Reseñas) */
+.surface-bone-light {
+    background-color: #f6f2ea;
+    background-image:
+        radial-gradient(700px 360px at 0% 0%, rgba(245, 158, 11, .10), transparent 60%),
+        var(--grain);
+}
+/* Piedra algo más oscura (Preguntas Frecuentes) */
+.surface-stone {
+    background-color: #d8d1c3;
+    background-image:
+        radial-gradient(900px 420px at 100% 0%, rgba(220, 38, 38, .10), transparent 60%),
+        var(--grain);
+}
+/* Banda carmesí con líneas de tatami (Galería del club) */
+.surface-crimson {
+    background-color: #b91c1c;
+    background-image:
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, .04) 0 1px, transparent 1px 16px),
+        linear-gradient(135deg, #991b1b 0%, #b91c1c 55%, #7f1d1d 100%);
+}
+
+/* Franja diagonal tipo cinta de ring, separador fino entre secciones */
+.stripe {
+    height: 8px;
+    background: repeating-linear-gradient(-45deg, #dc2626 0 14px, #09090b 14px 28px);
+}
+
+/* ---------- Huecos de foto ----------
+   Si la imagen no existe, <img onerror="this.remove()"> la quita
+   y se queda este fondo limpio con el logo en marca de agua. */
+.photo-slot {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: radial-gradient(circle at 30% 20%, #2c2c33 0%, #121215 72%);
+}
+.photo-slot::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("HG-logo.png") center / 34% auto no-repeat;
+    opacity: .13;
+    z-index: 0;
+}
+.photo-slot > img.photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+.photo-slot > .photo-shade {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(to top, rgba(9, 9, 11, .78) 0%, rgba(9, 9, 11, 0) 55%);
+}
+.photo-slot > .photo-caption {
+    position: absolute;
+    left: 1rem;
+    right: 1rem;
+    bottom: .85rem;
+    z-index: 3;
+    color: #fff;
+    font-size: .8125rem;
+    font-weight: 500;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, .6);
+}
+
+/* ---------- Acordeón de Preguntas Frecuentes (FAQ) ---------- */
+.faq-answer {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.faq-item[data-open="true"] .faq-answer {
+    grid-template-rows: 1fr;
+}
+.faq-answer-inner {
+    overflow: hidden;
+}
+.faq-icon {
+    transition: transform 0.28s ease;
+}
+.faq-item[data-open="true"] .faq-icon {
+    transform: rotate(45deg);
+}

@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>HG Club de Lucha | Artes Marciales y Deportes de Contacto en Villaverde, Madrid</title>
+    <meta name="description" content="HG Club de Lucha en Villaverde, Madrid (C. de Villajoyosa, 77). Muay Thai, MMA, Boxeo y Kickboxing K-1. Valoración 4,8★ en Google. ¡Reserva tu clase de prueba gratuita!">
+    
+    <!-- Google Fonts: Oswald (Titulares deportivos) e Inter (Lectura limpia) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Oswald', 'sans-serif'],
+                    },
+                    colors: {
+                        // Superficies cálidas nuevas (secciones claras)
+                        bone: {
+                            50: '#f6f2ea',
+                            100: '#ece6da',
+                            200: '#d8d1c3',
+                        },
+                        ink: '#1a1714',
+                        carbon: {
+                            950: '#09090b',
+                            900: '#121215',
+                            800: '#1c1c21',
+                            700: '#27272e',
+                        },
+                        crimson: {
+                            500: '#ef4444',
+                            600: '#dc2626',
+                            700: '#b91c1c',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                        }
+                    },
+                    backgroundImage: {
+                        'hero-pattern': "linear-gradient(to right, rgba(9, 9, 11, 0.94) 30%, rgba(9, 9, 11, 0.72) 70%, rgba(9, 9, 11, 0.88) 100%), url('fondo.png')",
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="estilo-pagina-hg.css">
+</head>
+<body class="bg-carbon-950 text-zinc-100 font-sans antialiased selection:bg-crimson-600 selection:text-white overflow-x-hidden">
+
+    <!-- NAVBAR FIJA -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-carbon-950/90 backdrop-blur-md border-b border-zinc-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <img src="HG-logo.png" alt="Logo HG Club de Lucha" class="w-11 h-11 object-contain rounded-lg group-hover:scale-105 transition-transform">
+                    <div class="flex flex-col">
+                        <span class="font-display font-bold text-xl sm:text-2xl tracking-wide text-white leading-none">HG CLUB DE LUCHA</span>
+                        <span class="text-[11px] font-medium tracking-widest text-gold-400 uppercase mt-0.5">Villaverde · Madrid</span>
+                    </div>
+                </a>
+
+                <!-- Enlaces Escritorio -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#disciplinas" class="text-sm font-medium text-zinc-300 hover:text-white transition-colors">Disciplinas</a>
+                    <a href="#horarios" class="text-sm font-medium text-zinc-300 hover:text-white transition-colors">Horarios</a>
+                    <a href="#resenas" class="text-sm font-medium text-zinc-300 hover:text-white transition-colors">Reseñas (4,8★)</a>
+                    <a href="#faq" class="text-sm font-medium text-zinc-300 hover:text-white transition-colors">Dudas Frecuentes</a>
+                    <a href="#ubicacion" class="text-sm font-medium text-zinc-300 hover:text-white transition-colors">Ubicación y Contacto</a>
+                </nav>
+
+                <!-- Botón CTA + Menú Móvil -->
+                <div class="flex items-center gap-3">
+                    <a href="#contacto-form" class="hidden sm:inline-flex items-center gap-2 bg-crimson-600 hover:bg-crimson-700 text-white font-display font-semibold tracking-wider uppercase text-sm px-5 py-2.5 rounded-lg shadow-lg shadow-crimson-600/25 transition-all hover:-translate-y-0.5">
+                        <i class="fa-solid fa-fire text-gold-400"></i>
+                        <span>Prueba Gratis</span>
+                    </a>
+                    
+                    <!-- Botón Hamburguesa Móvil -->
+                    <button id="mobile-menu-btn" aria-label="Abrir menú" class="md:hidden p-2.5 rounded-lg bg-carbon-800 text-zinc-200 hover:text-white hover:bg-carbon-700 transition-colors">
+                        <i class="fa-solid fa-bars text-xl" id="mobile-menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Desplegable Móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-carbon-900 border-b border-zinc-800 px-4 pt-3 pb-6 space-y-3">
+            <a href="#disciplinas" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-zinc-200 hover:bg-carbon-800 hover:text-white">Disciplinas</a>
+            <a href="#horarios" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-zinc-200 hover:bg-carbon-800 hover:text-white">Horarios en Vivo</a>
+            <a href="#resenas" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-zinc-200 hover:bg-carbon-800 hover:text-white">Reseñas Google (4,8★)</a>
+            <a href="#faq" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-zinc-200 hover:bg-carbon-800 hover:text-white">Preguntas Frecuentes</a>
+            <a href="#ubicacion" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-zinc-200 hover:bg-carbon-800 hover:text-white">Ubicación y Cómo Llegar</a>
+            <div class="pt-2 border-t border-zinc-800 flex flex-col gap-2">
+                <a href="#contacto-form" class="mobile-link w-full text-center bg-crimson-600 hover:bg-crimson-700 text-white font-display font-semibold uppercase tracking-wider py-3 rounded-lg">
+                    Reservar Clase de Prueba Gratis
+                </a>
+                <a href="tel:+34614107618" class="w-full text-center bg-carbon-800 text-zinc-200 font-medium py-2.5 rounded-lg flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-phone text-crimson-500"></i> 614 10 76 18
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="inicio" class="relative min-h-screen flex items-center pt-24 pb-16 bg-hero-pattern bg-cover bg-center bg-no-repeat border-b border-zinc-800/80">
+        <!-- Elementos decorativos sutiles -->
+        <div class="absolute inset-0 bg-gradient-to-t from-carbon-950 via-transparent to-carbon-950/60 pointer-events-none"></div>
+        
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="max-w-3xl">
+                <!-- Badge de Valoración Google + Estado en vivo -->
+                <div class="flex flex-wrap items-center gap-3 mb-6">
+                    <a href="#resenas" class="inline-flex items-center gap-2 bg-carbon-800/90 border border-zinc-700/80 backdrop-blur-sm px-3.5 py-1.5 rounded-full hover:border-gold-400/50 transition-colors">
+                        <div class="flex text-gold-400 text-xs">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star-half-stroke"></i>
+                        </div>
+                        <span class="text-xs font-bold text-white">4,8 / 5</span>
+                        <span class="text-xs text-zinc-400">(21 reseñas en Google)</span>
+                    </a>
+
+                    <div id="hero-status-badge" class="inline-flex items-center gap-2 bg-carbon-800/90 border border-zinc-700/80 px-3.5 py-1.5 rounded-full text-xs font-medium">
+                        <span id="hero-status-dot" class="w-2 h-2 rounded-full bg-zinc-500"></span>
+                        <span id="hero-status-text" class="text-zinc-300">Comprobando horario...</span>
+                    </div>
+                </div>
+
+                <!-- Titular Principal -->
+                <h1 class="font-display font-bold text-5xl sm:text-6xl lg:text-7xl uppercase tracking-tight text-white leading-[1.05] mb-6">
+                    FORJA TU CARÁCTER <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-crimson-500 via-crimson-600 to-gold-400">EN EL TATAMI</span>
+                </h1>
+
+                <!-- Subtítulo -->
+                <p class="text-lg sm:text-xl text-zinc-300 leading-relaxed mb-8 max-w-2xl font-normal">
+                    Tu club de lucha de referencia en <strong class="text-white font-semibold">Villaverde, Madrid</strong>. Entrenamiento técnico de Boxeo, MMA, Kickboxing K-1 y Muay Thai en un ambiente cercano y disciplinado, tanto si empiezas desde cero como si quieres competir.
+                </p>
+
+                <!-- Botones de Acción -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 mb-12">
+                    <a href="#contacto-form" class="inline-flex items-center justify-center gap-3 bg-crimson-600 hover:bg-crimson-700 text-white font-display font-bold uppercase tracking-wider text-base px-8 py-4 rounded-xl shadow-xl shadow-crimson-600/30 transition-all hover:-translate-y-0.5">
+                        <span>Reserva tu Clase de Prueba</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="#faq" class="inline-flex items-center justify-center gap-3 bg-carbon-800/90 hover:bg-carbon-700 text-white border border-zinc-700 font-display font-semibold uppercase tracking-wider text-base px-8 py-4 rounded-xl transition-all">
+                        <i class="fa-regular fa-circle-question text-gold-400"></i>
+                        <span>Dudas Antes de Empezar</span>
+                    </a>
+                </div>
+
+                <!-- Datos rápidos clave -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-zinc-800/80">
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-lg bg-carbon-800 border border-zinc-700/70 flex items-center justify-center shrink-0 text-crimson-500">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-zinc-400 uppercase tracking-wider font-semibold">Ubicación</p>
+                            <p class="text-sm text-zinc-200 font-medium">C. de Villajoyosa, 77 (posterior, local 2)</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-lg bg-carbon-800 border border-zinc-700/70 flex items-center justify-center shrink-0 text-gold-400">
+                            <i class="fa-regular fa-calendar-check"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-zinc-400 uppercase tracking-wider font-semibold">Lunes a Viernes</p>
+                            <p class="text-sm text-zinc-200 font-medium">8:45–10:00 y 17:00–22:00</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-lg bg-carbon-800 border border-zinc-700/70 flex items-center justify-center shrink-0 text-emerald-400">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-zinc-400 uppercase tracking-wider font-semibold">Contacto Directo</p>
+                            <a href="tel:+34614107618" class="text-sm text-zinc-200 font-medium hover:text-white transition-colors">614 10 76 18</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE DISCIPLINAS (superficie clara "hueso" con texto oscuro) -->
+    <section id="disciplinas" class="surface-bone py-20 sm:py-28 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- Cabecera asimétrica -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-12 items-end mb-12 reveal">
+                <h2 class="lg:col-span-7 font-display font-bold text-4xl sm:text-5xl lg:text-6xl uppercase text-ink leading-[1.02]">
+                    Cuatro formas de aprender a pelear
+                </h2>
+                <p class="lg:col-span-5 text-stone-700 text-base leading-relaxed">
+                    Programas estructurados para ganar fuerza real, técnica y confianza. Adaptamos la intensidad a tu nivel, desde tu primer día en el tatami hasta la preparación de competición.
+                </p>
+            </div>
+
+            <!-- Bloques con estructura distinta -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+                <!-- 1 · Muay Thai (destacada, oscura, foto a la izquierda) -->
+                <article class="reveal lg:col-span-7 flex flex-col sm:flex-row bg-carbon-900 text-white rounded-3xl overflow-hidden shadow-xl shadow-stone-900/20">
+                    <div class="photo-slot aspect-[16/10] sm:aspect-auto sm:w-5/12 sm:min-h-[300px]">
+                        <img class="photo" src="img/muay-thai.jpg" alt="Clase de Muay Thai en HG Club de Lucha" loading="lazy" onerror="this.remove()">
+                        <span class="photo-shade"></span>
+                    </div>
+                    <div class="sm:w-7/12 p-7 sm:p-9 flex flex-col justify-between gap-8">
+                        <div>
+                            <span class="inline-block text-xs font-semibold px-3 py-1 rounded-full bg-gold-400 text-ink mb-4">Especialidad base</span>
+                            <h3 class="font-display font-bold text-4xl uppercase mb-3">Muay Thai</h3>
+                            <p class="text-zinc-300 text-[15px] leading-relaxed">
+                                Codos, rodillas, clinch y patadas: el arte de las ocho extremidades. Una base excelente para cualquier luchador completo.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-3 pt-5 border-t border-white/10 text-sm text-zinc-300">
+                            <span><i class="fa-solid fa-layer-group text-gold-400 mr-2"></i>Todos los niveles</span>
+                            <a href="#contacto-form" onclick="selectDiscipline('Muay Thai')" class="inline-flex items-center rounded-lg bg-crimson-600 hover:bg-crimson-500 text-white font-semibold px-4 py-2 transition-colors">Probar clase</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 2 · MMA (clara, foto arriba) -->
+                <article class="reveal lg:col-span-5 flex flex-col bg-white border border-stone-300 rounded-lg overflow-hidden shadow-md shadow-stone-900/5">
+                    <div class="photo-slot aspect-[16/9]">
+                        <img class="photo" src="img/mma.jpg" alt="Entrenamiento de MMA en HG Club de Lucha" loading="lazy" onerror="this.remove()">
+                        <span class="photo-shade"></span>
+                    </div>
+                    <div class="p-6 sm:p-7 flex flex-col flex-1 justify-between gap-6">
+                        <div>
+                            <p class="text-sm font-semibold text-crimson-700 mb-1">Combate integral</p>
+                            <h3 class="font-display font-bold text-3xl uppercase text-ink leading-none mb-1">MMA</h3>
+                            <p class="text-sm text-stone-500 mb-3">Artes marciales mixtas</p>
+                            <p class="text-stone-700 text-[15px] leading-relaxed">
+                                Golpeo de pie, clinch contra la pared, proyecciones y lucha en el suelo, con enfoque técnico, seguro y progresivo.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-3 text-sm text-stone-600">
+                            <span><i class="fa-solid fa-shield-halved text-crimson-700 mr-2"></i>Técnica y sparring</span>
+                            <a href="#contacto-form" onclick="selectDiscipline('MMA')" class="inline-flex items-center rounded-lg bg-ink hover:bg-crimson-700 text-white font-semibold px-4 py-2 transition-colors">Probar clase</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 3 · Boxeo (clara, foto arriba) -->
+                <article class="reveal lg:col-span-5 flex flex-col bg-white border border-stone-300 rounded-lg overflow-hidden shadow-md shadow-stone-900/5">
+                    <div class="photo-slot aspect-[16/9]">
+                        <img class="photo" src="img/boxeo.jpg" alt="Clase de Boxeo en HG Club de Lucha" loading="lazy" onerror="this.remove()">
+                        <span class="photo-shade"></span>
+                    </div>
+                    <div class="p-6 sm:p-7 flex flex-col flex-1 justify-between gap-6">
+                        <div>
+                            <p class="text-sm font-semibold text-crimson-700 mb-1">Velocidad y precisión</p>
+                            <h3 class="font-display font-bold text-3xl uppercase text-ink leading-none mb-3">Boxeo</h3>
+                            <p class="text-stone-700 text-[15px] leading-relaxed">
+                                Guardia, desplazamientos, combinaciones de puño, manoplas y saco para mejorar tus reflejos, tu coordinación y tu potencia.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-3 text-sm text-stone-600">
+                            <span><i class="fa-solid fa-gauge-high text-crimson-700 mr-2"></i>Iniciación y avanzado</span>
+                            <a href="#contacto-form" onclick="selectDiscipline('Boxeo')" class="inline-flex items-center rounded-lg bg-ink hover:bg-crimson-700 text-white font-semibold px-4 py-2 transition-colors">Probar clase</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 4 · Kickboxing K-1 (oscura, foto a la derecha) -->
+                <article class="reveal lg:col-span-7 flex flex-col sm:flex-row-reverse bg-carbon-900 text-white rounded-3xl overflow-hidden shadow-xl shadow-stone-900/20">
+                    <div class="photo-slot aspect-[16/10] sm:aspect-auto sm:w-5/12 sm:min-h-[300px]">
+                        <img class="photo" src="img/kickboxing-k1.jpg" alt="Entrenamiento de Kickboxing K-1 en HG Club de Lucha" loading="lazy" onerror="this.remove()">
+                        <span class="photo-shade"></span>
+                    </div>
+                    <div class="sm:w-7/12 p-7 sm:p-9 flex flex-col justify-between gap-8">
+                        <div>
+                            <span class="inline-block text-xs font-semibold px-3 py-1 rounded-full border border-white/25 text-zinc-200 mb-4">Golpeo de pie</span>
+                            <h3 class="font-display font-bold text-4xl uppercase mb-3">Kickboxing K-1</h3>
+                            <p class="text-zinc-300 text-[15px] leading-relaxed">
+                                Puños y patadas a ritmo de combate: guardia, distancia, contraataque y la condición física que exige competir.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-3 pt-5 border-t border-white/10 text-sm text-zinc-300">
+                            <span><i class="fa-solid fa-heart-pulse text-gold-400 mr-2"></i>Técnica y cardio</span>
+                            <a href="#contacto-form" onclick="selectDiscipline('Kickboxing K-1')" class="inline-flex items-center rounded-lg bg-crimson-600 hover:bg-crimson-500 text-white font-semibold px-4 py-2 transition-colors">Probar clase</a>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE HORARIOS INTERACTIVOS -->
+    <section id="horarios" class="py-20 sm:py-28 bg-carbon-900 border-y border-zinc-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                
+                <!-- Columna Izquierda: Estado en Tiempo Real y Resumen -->
+                <div class="lg:col-span-5 reveal">
+                    <h2 class="font-display font-bold text-4xl sm:text-5xl uppercase text-white mb-6">
+                        Horarios del club
+                    </h2>
+                    <p class="text-zinc-300 text-base leading-relaxed mb-8">
+                        Tienes turno a primera hora de la mañana y otro de tarde, de lunes a viernes, para compaginar el entrenamiento con tu trabajo o tus estudios.
+                    </p>
+
+                    <!-- Tarjeta Dinámica Estado en Tiempo Real -->
+                    <div id="live-status-card" class="bg-carbon-950 border border-zinc-800 rounded-2xl p-6 shadow-2xl mb-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold uppercase tracking-wider text-zinc-400">Estado Actual (Hora Madrid)</span>
+                            <span id="madrid-clock" class="font-mono text-sm font-semibold text-zinc-200 bg-carbon-800 px-3 py-1 rounded-md border border-zinc-700">--:--</span>
+                        </div>
+                        
+                        <div class="flex items-center gap-4">
+                            <div id="status-indicator-ring" class="w-12 h-12 rounded-xl bg-zinc-800 flex items-center justify-center shrink-0">
+                                <span id="status-indicator-pulse" class="w-4 h-4 rounded-full bg-zinc-500"></span>
+                            </div>
+                            <div>
+                                <h3 id="status-main-title" class="font-display font-bold text-2xl uppercase text-white">Consultando...</h3>
+                                <p id="status-sub-detail" class="text-sm text-zinc-400 mt-0.5">Calculando próxima apertura</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Nota de consulta de grupos -->
+                    <div class="bg-carbon-800/50 border border-zinc-700/60 rounded-xl p-4 flex items-start gap-3">
+                        <i class="fa-solid fa-circle-info text-gold-400 mt-1"></i>
+                        <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                            ¿Tienes dudas sobre qué traer el primer día o si hace falta experiencia? Revisa nuestras <a href="#faq" class="text-gold-400 underline hover:text-gold-300 font-medium">preguntas frecuentes</a> antes de escribirnos.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Tabla Interactiva de la Semana -->
+                <div class="lg:col-span-7 reveal">
+                    <div class="bg-carbon-950 border border-zinc-800 rounded-2xl overflow-hidden shadow-2xl">
+                        <div class="bg-carbon-800/80 px-6 py-4 border-b border-zinc-800 flex items-center justify-between">
+                            <span class="font-display font-semibold uppercase tracking-wider text-white flex items-center gap-2">
+                                <i class="fa-regular fa-calendar text-crimson-500"></i> Horario Oficial Semanal
+                            </span>
+                            <span class="text-xs text-zinc-400">Hoy destacado automáticamente</span>
+                        </div>
+
+                        <div class="divide-y divide-zinc-800/80" id="schedule-list">
+                            <!-- Lunes -->
+                            <div data-day="1" class="schedule-row px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 transition-colors">
+                                <div class="flex items-center gap-3">
+                                    <span class="day-badge hidden text-[10px] font-bold uppercase tracking-wider bg-crimson-600 text-white px-2 py-0.5 rounded">Hoy</span>
+                                    <span class="font-display font-semibold text-lg uppercase text-white">Lunes</span>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                                    <span class="inline-flex items-center gap-1.5 bg-carbon-800 border border-zinc-700/80 text-zinc-200 text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg">
+                                        <i class="fa-regular fa-sun text-gold-400"></i> 08:45 – 10:00
+                                    </span>
+                                    <span class="inline-flex items-center gap-1.5 bg-carbon-800 border border-zinc-700/80 text-zinc-200 text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg">
+                                        <i class="fa-regular fa-moon text-crimson-500"></i> 17:00 – 22:00
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Martes -->
+                            <div data-day="2" class="schedule-row px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 transition-colors">
+                                <div class="flex items-center gap-3">
+                                    <span class="day-badge hidden text-[10px] font-bold uppercase tracking-wider bg-crimson-600 text-white px-2 py-0.5 rounded">Hoy</span>
+                                    <span class="font-display font-semibold text-lg uppercase text-white">Martes</span>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                                    <span class="inline-flex items-center gap-1.5 bg-carbon-800 border border-zinc-700/80 text-zinc-200 text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg">
+                                        <i class="fa-regular fa-sun text-gold-400"></i> 08:45 – 10:00
+                                    </span>
+                                    <span class="inline-flex items-center gap-1.5 bg-carbon-800 border border-zinc-700/80 text-zinc-200 text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg">
+                                        <i class="fa-regular fa-moon text-crimson-500"></i> 17:00 – 22:00
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Miércoles -->
+                            <div data-day="3" class="schedule-row px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 transition-colors">
+                                <div class="flex items-center gap-3">
+                                    <span class="day-badge hidden text-[10px] font-bold uppercase tracking-wider bg-crimson-600 text-white px-2 py-0.5 rounded">Hoy</span>
+                                    <span class="font-display font-semibold text-lg uppercase text-white">Miércoles</span>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                                    <span class="inline-flex items-center gap-1.5 bg-carbon-800 border border-zinc-700/80 text-zinc-200 text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg">
+                                        <i class="fa-regular fa-sun text-gold-400"></i> 08:45 – 10:00
+                                    </span>
+                                    <span class="inline-flex items-center gap-1.5 bg-carbon-800 border border-zinc-700/80 text-zinc-200 text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg">
+                                        <i class="fa-regular fa-moon text-crimson-500"></i> 17:00 – 22:00
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Jueves -->
+                            <div data-day="4" class="schedule-row px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 transition-colors">
+                                <div class="flex items-center gap-3">
+                                    <span class="day-badge hidden text-[10px] font-bold uppercase tracking-wider bg-crimson-600 text-white px-2 py-0.5 rounded">Hoy</span>
+                                    <span class="font-display font-semibold text-lg uppercase text-white">Jueves</span>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                                    <span class="inline-flex items-center gap-1.5 bg-carbon-800 border border-zinc-700/80 text-zinc-200 text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg">
+                                        <i class="fa-regular fa-sun text-gold-400"></i> 08:45 – 10:00
+                                    </span>
+                                    <span class="inline-flex items-center gap-1.5 bg-carbon-800 border border-zinc-700/80 text-zinc-200 text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg">
+                                        <i class="fa-regular fa-moon text-crimson-500"></i> 17:00 – 22:00
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Viernes -->
+                            <div data-day="5" class="schedule-row px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 transition-colors">
+                                <div class="flex items-center gap-3">
+                                    <span class="day-badge hidden text-[10px] font-bold uppercase tracking-wider bg-crimson-600 text-white px-2 py-0.5 rounded">Hoy</span>
+                                    <span class="font-display font-semibold text-lg uppercase text-white">Viernes</span>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                                    <span class="inline-flex items-center gap-1.5 bg-carbon-800 border border-zinc-700/80 text-zinc-200 text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg">
+                                        <i class="fa-regular fa-sun text-gold-400"></i> 08:45 – 10:00
+                                    </span>
+                                    <span class="inline-flex items-center gap-1.5 bg-carbon-800 border border-zinc-700/80 text-zinc-200 text-xs sm:text-sm font-medium px-3 py-1.5 rounded-lg">
+                                        <i class="fa-regular fa-moon text-crimson-500"></i> 17:00 – 22:00
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Sábado -->
+                            <div data-day="6" class="schedule-row px-6 py-4 flex items-center justify-between transition-colors">
+                                <div class="flex items-center gap-3">
+                                    <span class="day-badge hidden text-[10px] font-bold uppercase tracking-wider bg-zinc-700 text-zinc-200 px-2 py-0.5 rounded">Hoy</span>
+                                    <span class="font-display font-semibold text-lg uppercase text-zinc-400">Sábado</span>
+                                </div>
+                                <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-zinc-500 bg-carbon-900 border border-zinc-800 px-3.5 py-1.5 rounded-lg">
+                                    Cerrado
+                                </span>
+                            </div>
+
+                            <!-- Domingo -->
+                            <div data-day="0" class="schedule-row px-6 py-4 flex items-center justify-between transition-colors">
+                                <div class="flex items-center gap-3">
+                                    <span class="day-badge hidden text-[10px] font-bold uppercase tracking-wider bg-zinc-700 text-zinc-200 px-2 py-0.5 rounded">Hoy</span>
+                                    <span class="font-display font-semibold text-lg uppercase text-zinc-400">Domingo</span>
+                                </div>
+                                <span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-zinc-500 bg-carbon-900 border border-zinc-800 px-3.5 py-1.5 rounded-lg">
+                                    Cerrado
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN EL CLUB: GALERÍA / AMBIENTE (banda carmesí) -->
+    <div class="stripe" aria-hidden="true"></div>
+    <section id="club" class="surface-crimson py-20 sm:py-24 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mb-10 reveal">
+                <h2 class="font-display font-bold text-4xl sm:text-5xl uppercase leading-[1.05] mb-4">
+                    Aquí se entrena en equipo
+                </h2>
+                <p class="text-red-50 text-base leading-relaxed">
+                    Buen ambiente, compañeros que te ayudan a mejorar y un equipo que compite y se cuida dentro y fuera del tatami.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-12 gap-3 sm:gap-4 reveal">
+                <!-- A · Foto de grupo -->
+                <figure class="photo-slot col-span-2 lg:col-span-8 aspect-[2/1] rounded-2xl ring-1 ring-white/25 shadow-2xl shadow-black/30">
+                    <img class="photo" src="equipo-hg.jpg" alt="El equipo de HG Club de Lucha posando a las puertas del club" loading="lazy" onerror="this.remove()">
+                    <span class="photo-shade"></span>
+                    <figcaption class="photo-caption">El equipo de HG</figcaption>
+                    <img src="HG-logo.png" alt="" aria-hidden="true" class="absolute top-3 right-3 z-[3] w-14 h-14 sm:w-20 sm:h-20 object-contain rotate-6 drop-shadow-lg">
+                </figure>
+
+                <!-- B · Foto vertical -->
+                <figure class="photo-slot col-span-1 lg:col-span-4 lg:row-span-2 aspect-[3/4] lg:aspect-auto lg:min-h-[420px] rounded-2xl ring-1 ring-white/25 shadow-2xl shadow-black/30">
+                    <img class="photo object-top" src="dia-competicion.jpg" alt="Luchador del club con su cinturón junto a familia y compañeros" loading="lazy" onerror="this.remove()">
+                    <span class="photo-shade"></span>
+                    <figcaption class="photo-caption">Día de competición</figcaption>
+                </figure>
+
+                <!-- C · Hueco para foto nueva -->
+                <figure class="photo-slot col-span-1 lg:col-span-4 aspect-[3/4] lg:aspect-[4/3] rounded-2xl ring-1 ring-white/25">
+                    <img class="photo" src="img/club-sala.jpeg" alt="Sala de entrenamiento de HG Club de Lucha" loading="lazy" onerror="this.remove()">
+                    <span class="photo-shade"></span>
+                    <figcaption class="photo-caption">Sala de entrenamiento</figcaption>
+                </figure>
+
+                <!-- D · Hueco para foto nueva -->
+                <figure class="photo-slot col-span-2 lg:col-span-4 aspect-[2/1] lg:aspect-[4/3] rounded-2xl ring-1 ring-white/25">
+                    <img class="photo" src="img/club-clase-2.jpg" alt="Clase en marcha en HG Club de Lucha" loading="lazy" onerror="this.remove()">
+                    <span class="photo-shade"></span>
+                    <figcaption class="photo-caption">Clase en marcha</figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE RESEÑAS (superficie clara, composición asimétrica) -->
+    <section id="resenas" class="surface-bone-light py-20 sm:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12 reveal">
+                <h2 class="font-display font-bold text-4xl sm:text-5xl uppercase text-ink leading-[1.05] max-w-xl">
+                    Lo que cuentan quienes entrenan aquí
+                </h2>
+
+                <!-- Resumen de Google -->
+                <div class="bg-white border border-stone-300 rounded-2xl p-5 flex items-center gap-5 shadow-md shadow-stone-900/5 self-start lg:self-auto">
+                    <div class="w-12 h-12 rounded-xl bg-ink flex items-center justify-center shrink-0">
+                        <i class="fa-brands fa-google text-2xl text-white"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-display font-bold text-4xl text-ink leading-none">4,8</span>
+                            <div class="flex text-gold-500 text-sm">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                        </div>
+                        <p class="text-xs text-stone-600 mt-1">Basado en <strong class="text-ink">21 reseñas</strong> en Google Maps</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+                <!-- Reseña 1 · grande y oscura -->
+                <figure class="reveal lg:col-span-7 relative bg-ink text-bone-50 rounded-3xl p-8 sm:p-10 flex flex-col justify-between overflow-hidden">
+                    <span class="absolute -top-4 right-6 font-display font-bold text-[9rem] leading-none text-crimson-600/70 select-none" aria-hidden="true">&ldquo;</span>
+                    <div class="relative">
+                        <div class="flex text-gold-400 text-xs gap-1 mb-5">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <blockquote class="text-lg sm:text-xl leading-relaxed mb-8 max-w-xl">
+                            &ldquo;Un club de 10 en Villaverde. Desde el primer día te hacen sentir parte de la familia, sin egos ni malos rollos. El nivel técnico de los entrenadores es altísimo y cuidan muchísimo que no te lesiones.&rdquo;
+                        </blockquote>
+                    </div>
+                    <figcaption class="relative flex items-center gap-3 pt-5 border-t border-white/10">
+                        <div class="relative w-12 h-12 rounded-full bg-crimson-600/25 border border-crimson-500/50 flex items-center justify-center font-display font-bold text-crimson-400 shrink-0">
+                            CM
+                            <img src="img/avatar-carlos.jpg" alt="" class="absolute inset-0 w-full h-full rounded-full object-cover" onerror="this.remove()">
+                        </div>
+                        <div>
+                            <p class="text-sm font-semibold text-white">Carlos M.</p>
+                            <p class="text-xs text-zinc-400">Alumno de Boxeo · reseña en Google</p>
+                        </div>
+                    </figcaption>
+                </figure>
+
+                <!-- Reseña 2 · clara, algo desplazada -->
+                <figure class="reveal lg:col-span-5 lg:mt-10 bg-white border border-stone-300 rounded-lg p-7 flex flex-col justify-between shadow-md shadow-stone-900/5">
+                    <div>
+                        <div class="flex text-gold-500 text-xs gap-1 mb-4">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <blockquote class="text-stone-700 text-[15px] leading-relaxed mb-6">
+                            &ldquo;Empecé sin haber hecho ningún deporte de contacto antes y ha sido la mejor decisión. Las clases son súper dinámicas, sales reventado pero con una sonrisa. Muy recomendable para ponerse en forma.&rdquo;
+                        </blockquote>
+                    </div>
+                    <figcaption class="flex items-center gap-3 pt-4 border-t border-stone-200">
+                        <div class="relative w-11 h-11 rounded-full bg-gold-400/30 border border-gold-500/60 flex items-center justify-center font-display font-bold text-amber-800 shrink-0">
+                            LR
+                            <img src="img/avatar-laura.jpg" alt="" class="absolute inset-0 w-full h-full rounded-full object-cover" onerror="this.remove()">
+                        </div>
+                        <div>
+                            <p class="text-sm font-semibold text-ink">Laura R.</p>
+                            <p class="text-xs text-stone-500">Alumna de Muay Thai · reseña en Google</p>
+                        </div>
+                    </figcaption>
+                </figure>
+
+                <!-- Reseña 3 · banda horizontal -->
+                <figure class="reveal lg:col-span-12 bg-bone-100 border border-stone-300 rounded-2xl p-7 sm:p-8 flex flex-col md:flex-row md:items-center gap-6 md:gap-10">
+                    <div class="flex items-center gap-3 md:w-64 shrink-0">
+                        <div class="relative w-12 h-12 rounded-full bg-emerald-600/15 border border-emerald-700/40 flex items-center justify-center font-display font-bold text-emerald-800 shrink-0">
+                            DG
+                            <img src="img/avatar-david.jpg" alt="" class="absolute inset-0 w-full h-full rounded-full object-cover" onerror="this.remove()">
+                        </div>
+                        <div>
+                            <p class="text-sm font-semibold text-ink">David G.</p>
+                            <p class="text-xs text-stone-500">Alumno de MMA · reseña en Google</p>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex text-gold-500 text-xs gap-1 mb-2">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <blockquote class="text-stone-700 text-[15px] leading-relaxed">
+                            &ldquo;Ambiente serio de trabajo, compañerismo real y entrenamientos muy bien estructurados. Tanto si quieres competir como si buscas aprender buena técnica de lucha en Madrid sur, este es tu sitio.&rdquo;
+                        </blockquote>
+                    </div>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE PREGUNTAS FRECUENTES (FAQ) -->
+    <section id="faq" class="surface-stone py-20 sm:py-28 border-t border-stone-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+                
+                <!-- Columna Izquierda: Presentación y Filtros -->
+                <div class="lg:col-span-5 reveal">
+                    <span class="inline-flex items-center gap-2 bg-ink text-gold-400 text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-4">
+                        <i class="fa-solid fa-circle-question"></i> Resuelve tus dudas al momento
+                    </span>
+                    <h2 class="font-display font-bold text-4xl sm:text-5xl uppercase text-ink leading-[1.03] mb-4">
+                        Preguntas Frecuentes
+                    </h2>
+                    <p class="text-stone-700 text-base leading-relaxed mb-6">
+                        Antes de escribirnos por WhatsApp, echa un vistazo a las dudas más habituales sobre nuestras clases de <strong>Muay Thai, Boxeo, MMA y K-1</strong>, el material necesario y el acceso al club.
+                    </p>
+
+                    <!-- Filtros por categoría -->
+                    <div class="flex flex-wrap gap-2 mb-8" role="tablist" aria-label="Filtrar preguntas frecuentes">
+                        <button type="button" data-faq-filter="all" class="faq-filter-btn active px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-ink text-white transition-colors">
+                            Todas
+                        </button>
+                        <button type="button" data-faq-filter="primer-dia" class="faq-filter-btn px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-white/80 hover:bg-white text-ink border border-stone-300 transition-colors">
+                            Primer día y nivel
+                        </button>
+                        <button type="button" data-faq-filter="material" class="faq-filter-btn px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-white/80 hover:bg-white text-ink border border-stone-300 transition-colors">
+                            Material y seguridad
+                        </button>
+                        <button type="button" data-faq-filter="club" class="faq-filter-btn px-3.5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-white/80 hover:bg-white text-ink border border-stone-300 transition-colors">
+                            Horarios y acceso
+                        </button>
+                    </div>
+
+                    <!-- Caja de redirección directa a prueba gratuita -->
+                    <div class="bg-carbon-900 text-white rounded-2xl p-6 shadow-xl border border-zinc-800">
+                        <h3 class="font-display font-bold text-xl uppercase text-white mb-2">
+                            ¿Todo claro? Reserva tu plaza
+                        </h3>
+                        <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed mb-4">
+                            Si ya sabes qué disciplina quieres probar y en qué turno venir, rellena el formulario de prueba gratuita y te confirmamos plaza enseguida.
+                        </p>
+                        <a href="#contacto-form" class="inline-flex items-center justify-center gap-2 w-full bg-crimson-600 hover:bg-crimson-500 text-white font-display font-bold uppercase tracking-wider text-xs py-3.5 px-4 rounded-xl transition-colors">
+                            <span>Ir al formulario de clase gratis</span>
+                            <i class="fa-solid fa-arrow-down"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Acordeón Interactivo -->
+                <div class="lg:col-span-7 space-y-3 reveal" id="faq-list">
+
+                    <!-- FAQ 1 -->
+                    <div class="faq-item bg-white border border-stone-300 rounded-2xl shadow-sm overflow-hidden transition-colors" data-category="primer-dia" data-open="true">
+                        <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-stone-50 transition-colors" aria-expanded="true">
+                            <span class="font-display font-semibold text-lg sm:text-xl uppercase text-ink leading-snug">
+                                Nunca he hecho artes marciales ni estoy en forma, ¿puedo empezar?
+                            </span>
+                            <span class="w-8 h-8 rounded-lg bg-stone-100 border border-stone-300 text-ink flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-plus faq-icon text-sm"></i>
+                            </span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <div class="px-6 pb-5 pt-1 text-stone-700 text-sm sm:text-[15px] leading-relaxed border-t border-stone-100">
+                                    <strong>Sí, por supuesto.</strong> La mayoría de alumnos empiezan desde cero y sin fondo físico previo. En el tatami adaptamos el ritmo y los ejercicios a tu condición actual para que cojas técnica y resistencia poco a poco, sin presión ni malos rollos.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 2 -->
+                    <div class="faq-item bg-white border border-stone-300 rounded-2xl shadow-sm overflow-hidden transition-colors" data-category="primer-dia" data-open="false">
+                        <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-stone-50 transition-colors" aria-expanded="false">
+                            <span class="font-display font-semibold text-lg sm:text-xl uppercase text-ink leading-snug">
+                                ¿La primera clase de prueba es realmente gratis y sin compromiso?
+                            </span>
+                            <span class="w-8 h-8 rounded-lg bg-stone-100 border border-stone-300 text-ink flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-plus faq-icon text-sm"></i>
+                            </span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <div class="px-6 pb-5 pt-1 text-stone-700 text-sm sm:text-[15px] leading-relaxed border-t border-stone-100">
+                                    <strong>Totalmente gratuita y sin compromiso.</strong> Queremos que conozcas el club, a los entrenadores y el ambiente del grupo antes de decidir nada. Solo tienes que reservar tu día a través del formulario para que te tengamos en cuenta.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 3 -->
+                    <div class="faq-item bg-white border border-stone-300 rounded-2xl shadow-sm overflow-hidden transition-colors" data-category="material" data-open="false">
+                        <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-stone-50 transition-colors" aria-expanded="false">
+                            <span class="font-display font-semibold text-lg sm:text-xl uppercase text-ink leading-snug">
+                                ¿Qué material tengo que llevar el primer día? ¿Necesito comprar guantes ya?
+                            </span>
+                            <span class="w-8 h-8 rounded-lg bg-stone-100 border border-stone-300 text-ink flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-plus faq-icon text-sm"></i>
+                            </span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <div class="px-6 pb-5 pt-1 text-stone-700 text-sm sm:text-[15px] leading-relaxed border-t border-stone-100">
+                                    Para tu clase de prueba <strong>no necesitas comprar nada</strong>. Ven con ropa deportiva cómoda (camiseta y pantalón corto o mallas), una botella de agua y chanclas para moverte fuera del tatami (entrenamos descalzos). Nosotros te prestamos guantes para probar; si decides quedarte, te asesoramos sobre vendas, guantes, bucal o espinilleras.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 4 -->
+                    <div class="faq-item bg-white border border-stone-300 rounded-2xl shadow-sm overflow-hidden transition-colors" data-category="material" data-open="false">
+                        <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-stone-50 transition-colors" aria-expanded="false">
+                            <span class="font-display font-semibold text-lg sm:text-xl uppercase text-ink leading-snug">
+                                ¿Me van a poner a hacer combate o recibir golpes desde el primer día?
+                            </span>
+                            <span class="w-8 h-8 rounded-lg bg-stone-100 border border-stone-300 text-ink flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-plus faq-icon text-sm"></i>
+                            </span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <div class="px-6 pb-5 pt-1 text-stone-700 text-sm sm:text-[15px] leading-relaxed border-t border-stone-100">
+                                    <strong>No.</strong> Al principio trabajarás guardia, desplazamientos, técnica básica frente al espejo, saco y manoplas con compañeros. El sparring (combate controlado) es siempre progresivo, supervisado por el entrenador y con protecciones completas cuando ya tienes base.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 5 -->
+                    <div class="faq-item bg-white border border-stone-300 rounded-2xl shadow-sm overflow-hidden transition-colors" data-category="primer-dia" data-open="false">
+                        <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-stone-50 transition-colors" aria-expanded="false">
+                            <span class="font-display font-semibold text-lg sm:text-xl uppercase text-ink leading-snug">
+                                No sé elegir entre Muay Thai, Boxeo, MMA o K-1, ¿cuál me conviene?
+                            </span>
+                            <span class="w-8 h-8 rounded-lg bg-stone-100 border border-stone-300 text-ink flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-plus faq-icon text-sm"></i>
+                            </span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <div class="px-6 pb-5 pt-1 text-stone-700 text-sm sm:text-[15px] leading-relaxed border-t border-stone-100">
+                                    <ul class="space-y-1.5 list-disc pl-4">
+                                        <li><strong>Boxeo:</strong> ideal si quieres centrarte en rapidez de manos, reflejos y juego de pies.</li>
+                                        <li><strong>Kickboxing K-1:</strong> combina puños y patadas con mucho dinamismo y cardio.</li>
+                                        <li><strong>Muay Thai:</strong> añade rodillas, codos y cuerpo a cuerpo (clinch); muy completo de pie.</li>
+                                        <li><strong>MMA:</strong> mezcla golpeo de pie con derribos y lucha en el suelo.</li>
+                                    </ul>
+                                    <p class="mt-2">Si dudas, marca <em>"No estoy seguro, quiero asesoramiento"</em> en el formulario y te orientamos.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 6 -->
+                    <div class="faq-item bg-white border border-stone-300 rounded-2xl shadow-sm overflow-hidden transition-colors" data-category="club" data-open="false">
+                        <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-stone-50 transition-colors" aria-expanded="false">
+                            <span class="font-display font-semibold text-lg sm:text-xl uppercase text-ink leading-snug">
+                                ¿Cuáles son los horarios y cómo se entra al local exactamente?
+                            </span>
+                            <span class="w-8 h-8 rounded-lg bg-stone-100 border border-stone-300 text-ink flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-plus faq-icon text-sm"></i>
+                            </span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <div class="px-6 pb-5 pt-1 text-stone-700 text-sm sm:text-[15px] leading-relaxed border-t border-stone-100">
+                                    Abrimos de <strong>lunes a viernes de 08:45 a 10:00</strong> (turno de mañana) y de <strong>17:00 a 22:00</strong> (turno de tarde). Sábados y domingos permanecemos cerrados. Estamos en <strong>C. de Villajoyosa, 77 (Villaverde)</strong>; el acceso es por la <strong>parte posterior del edificio, Local 2</strong>.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ 7 -->
+                    <div class="faq-item bg-white border border-stone-300 rounded-2xl shadow-sm overflow-hidden transition-colors" data-category="club" data-open="false">
+                        <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-stone-50 transition-colors" aria-expanded="false">
+                            <span class="font-display font-semibold text-lg sm:text-xl uppercase text-ink leading-snug">
+                                ¿Cómo funcionan las cuotas y el alta después de probar?
+                            </span>
+                            <span class="w-8 h-8 rounded-lg bg-stone-100 border border-stone-300 text-ink flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-plus faq-icon text-sm"></i>
+                            </span>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <div class="px-6 pb-5 pt-1 text-stone-700 text-sm sm:text-[15px] leading-relaxed border-t border-stone-100">
+                                    Contamos con opciones flexibles según los días por semana que vengas a entrenar (<strong>2/3 días</strong> o <strong>4/5 días</strong> a la semana). Al terminar tu clase de prueba gratuita, te explicamos en recepción la tarifa exacta según la disciplina o combinación que elijas, sin permanencias abusivas.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN UBICACIÓN Y CONTACTO + FORMULARIO PRUEBA GRATIS -->
+    <section id="ubicacion" class="py-20 sm:py-28 bg-carbon-900 border-t border-zinc-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mb-12 reveal">
+                <h2 class="font-display font-bold text-4xl sm:text-5xl uppercase text-white leading-[1.05]">
+                    Ven a conocernos
+                </h2>
+                <p class="text-zinc-400 mt-3 text-base">
+                    Estamos en Villaverde, Madrid. Pásate a probar una clase sin compromiso y conoce el club y al equipo.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                
+                <!-- Columna Izquierda: Datos de Ubicación, Mapa y Accesos Directos -->
+                <div class="lg:col-span-6 flex flex-col justify-between bg-carbon-950 border border-zinc-800 rounded-2xl p-6 sm:p-8 shadow-xl reveal">
+                    <div>
+                        <h3 class="font-display font-bold text-2xl uppercase text-white mb-6 flex items-center gap-2.5">
+                            <i class="fa-solid fa-map-location-dot text-crimson-500"></i> Cómo Llegar al Club
+                        </h3>
+
+                        <!-- Dirección detallada -->
+                        <div class="space-y-4 mb-6">
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-9 h-9 rounded-lg bg-carbon-800 flex items-center justify-center text-crimson-500 shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-semibold text-white">Dirección Exacta</p>
+                                    <p class="text-sm text-zinc-300 mt-0.5">C. de Villajoyosa, 77 (posterior, local 2), Villaverde, 28041 Madrid</p>
+                                    <div class="flex items-center gap-2 mt-1.5">
+                                        <span class="text-xs font-mono bg-carbon-800 text-gold-400 px-2 py-0.5 rounded border border-zinc-700">Plus Code: 9845+7R Madrid</span>
+                                        <button onclick="copyAddress()" class="text-xs text-zinc-400 hover:text-white underline transition-colors">Copiar dirección</button>
+                                    </div>
+                                    <p id="copy-feedback" class="hidden text-xs text-emerald-400 mt-1">¡Dirección copiada al portapapeles!</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-9 h-9 rounded-lg bg-carbon-800 flex items-center justify-center text-gold-400 shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-train-subway"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-semibold text-white">Acceso en Villaverde</p>
+                                    <p class="text-xs sm:text-sm text-zinc-400 mt-0.5">
+                                        Zona Villaverde Bajo / Los Rosales. Fácil acceso desde Metro Línea 3 (Villaverde Bajo-Cruce / Ciudad de los Ángeles), Cercanías Villaverde Bajo y líneas de autobús EMT. Entrada por la parte posterior del nº 77 (Local 2).
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-9 h-9 rounded-lg bg-carbon-800 flex items-center justify-center text-emerald-400 shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-semibold text-white">Teléfono y WhatsApp</p>
+                                    <a href="tel:+34614107618" class="text-base font-bold text-white hover:text-crimson-500 transition-colors">614 10 76 18</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Foto de la entrada opcional -->
+                        <figure class="hidden relative rounded-xl overflow-hidden border border-zinc-800 mb-6 aspect-[16/7]">
+                            <img src="img/entrada-club.jpg" alt="Entrada del club por la parte posterior del número 77" class="absolute inset-0 w-full h-full object-cover" onload="this.parentElement.classList.remove('hidden')">
+                            <figcaption class="absolute left-3 bottom-2 text-xs font-medium text-white" style="text-shadow:0 1px 6px rgba(0,0,0,.7)">Así es la entrada</figcaption>
+                        </figure>
+
+                        <!-- Mapa Embebido Responsivo -->
+                        <div class="w-full h-52 sm:h-60 rounded-xl overflow-hidden border border-zinc-800 mb-6 relative bg-carbon-900">
+                            <iframe 
+                                title="Mapa ubicación HG Club de Lucha Villaverde Madrid"
+                                src="https://maps.google.com/maps?q=C.%20de%20Villajoyosa,%2077,%2028041%20Madrid&t=&z=16&ie=UTF8&iwloc=&output=embed" 
+                                class="w-full h-full border-0 filter invert-[90%] hue-rotate-180 contrast-[95%]" 
+                                loading="lazy" 
+                                referrerpolicy="no-referrer-when-downgrade">
+                            </iframe>
+                        </div>
+                    </div>
+
+                    <!-- Botones de Acción Rápida -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <a href="https://maps.app.goo.gl/4L3gsQR6T6hXuqx27" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 bg-carbon-800 hover:bg-carbon-700 border border-zinc-700 text-white font-semibold text-sm py-3.5 px-4 rounded-xl transition-all">
+                            <i class="fa-solid fa-diamond-turn-right text-gold-400"></i>
+                            <span>Abrir en Google Maps</span>
+                        </a>
+                        <a href="tel:+34614107618" class="flex items-center justify-center gap-2 bg-crimson-600 hover:bg-crimson-700 text-white font-semibold text-sm py-3.5 px-4 rounded-xl transition-all">
+                            <i class="fa-solid fa-phone"></i>
+                            <span>Llamar: 614 10 76 18</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Formulario Interactivo Clase de Prueba -->
+                <div id="contacto-form" class="lg:col-span-6 bg-carbon-950 border border-zinc-800 rounded-2xl p-6 sm:p-8 shadow-xl reveal">
+                    <div class="inline-flex items-center gap-2 bg-crimson-600/15 border border-crimson-600/30 text-crimson-500 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-4">
+                        <i class="fa-solid fa-ticket"></i> Sin compromiso
+                    </div>
+                    <h3 class="font-display font-bold text-2xl sm:text-3xl uppercase text-white mb-2">
+                        Solicita tu Primera Clase Gratis
+                    </h3>
+                    <p class="text-sm text-zinc-400 mb-6">
+                        Déjanos tus datos y te confirmaremos tu plaza por WhatsApp o teléfono para el turno que mejor te venga.
+                    </p>
+
+                    <form id="trial-form" class="space-y-4">
+                        <div>
+                            <label for="user-name" class="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-1.5">Nombre completo *</label>
+                            <input type="text" id="user-name" required placeholder="Ej. Álvaro Sánchez" class="w-full bg-carbon-900 border border-zinc-700 focus:border-crimson-500 focus:ring-1 focus:ring-crimson-500 rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-500 outline-none transition-colors">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="user-phone" class="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-1.5">Teléfono / WhatsApp</label>
+                                <input type="tel" id="user-phone" placeholder="Ej. 600 123 456" class="w-full bg-carbon-900 border border-zinc-700 focus:border-crimson-500 focus:ring-1 focus:ring-crimson-500 rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-500 outline-none transition-colors">
+                            </div>
+                            <div>
+                                <label for="user-discipline" class="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-1.5">Disciplina de interés</label>
+                                <select id="user-discipline" class="w-full bg-carbon-900 border border-zinc-700 focus:border-crimson-500 focus:ring-1 focus:ring-crimson-500 rounded-xl px-4 py-3 text-sm text-white outline-none transition-colors">
+                                    <option value="Muay Thai">Muay Thai</option>
+                                    <option value="MMA">MMA (Artes Marciales Mixtas)</option>
+                                    <option value="Boxeo">Boxeo</option>
+                                    <option value="Kickboxing K-1">Kickboxing K-1</option>
+                                    <option value="No estoy seguro, quiero asesoramiento">No estoy seguro, quiero asesoramiento</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="user-schedule" class="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-1.5">Franja horaria preferida</label>
+                                <select id="user-schedule" class="w-full bg-carbon-900 border border-zinc-700 focus:border-crimson-500 focus:ring-1 focus:ring-crimson-500 rounded-xl px-4 py-3 text-sm text-white outline-none transition-colors">
+                                    <option value="Tardes (Lunes a Viernes 17:00 – 22:00)">Tardes (L-V 17:00 – 22:00)</option>
+                                    <option value="Mañanas (Lunes a Viernes 08:45 – 10:00)">Mañanas (L-V 08:45 – 10:00)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="user-level" class="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-1.5">Experiencia previa</label>
+                                <select id="user-level" class="w-full bg-carbon-900 border border-zinc-700 focus:border-crimson-500 focus:ring-1 focus:ring-crimson-500 rounded-xl px-4 py-3 text-sm text-white outline-none transition-colors">
+                                    <option value="Principiante (Desde cero)">Principiante (Desde cero)</option>
+                                    <option value="Nivel Intermedio">Nivel Intermedio</option>
+                                    <option value="Avanzado / Competidor">Avanzado / Competidor</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="user-notes" class="block text-xs font-semibold uppercase tracking-wider text-zinc-300 mb-1.5">Día que te gustaría venir (opcional)</label>
+                            <textarea id="user-notes" rows="2" placeholder="Ej. Me gustaría probar este jueves por la tarde..." class="w-full bg-carbon-900 border border-zinc-700 focus:border-crimson-500 focus:ring-1 focus:ring-crimson-500 rounded-xl px-4 py-2.5 text-sm text-white placeholder-zinc-500 outline-none transition-colors"></textarea>
+                        </div>
+
+                        <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                            <button type="submit" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-display font-bold uppercase tracking-wider text-sm py-4 px-6 rounded-xl shadow-lg shadow-emerald-600/20 flex items-center justify-center gap-2.5 transition-all hover:-translate-y-0.5">
+                                <i class="fa-brands fa-whatsapp text-xl"></i>
+                                <span>Enviar Solicitud por WhatsApp</span>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Mensaje de Confirmación Visual tras envío -->
+                    <div id="form-success-box" class="hidden mt-5 bg-emerald-950/60 border border-emerald-500/40 rounded-xl p-4">
+                        <div class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-emerald-400 text-xl mt-0.5"></i>
+                            <div>
+                                <h4 class="text-sm font-bold text-white">¡Solicitud preparada con éxito!</h4>
+                                <p class="text-xs text-zinc-300 mt-1">
+                                    Hemos abierto WhatsApp con tus datos listos para enviar al <strong>614 10 76 18</strong>. Si no se ha abierto automáticamente, pulsa el botón inferior:
+                                </p>
+                                <a id="fallback-wa-link" href="https://wa.me/34614107618" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-3 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold uppercase px-4 py-2 rounded-lg">
+                                    <i class="fa-brands fa-whatsapp"></i> Abrir chat de WhatsApp ahora
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER COMPLETO -->
+    <div class="stripe" aria-hidden="true"></div>
+    <footer class="bg-carbon-950 pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-zinc-800/80">
+                
+                <!-- Columna 1: Marca -->
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <img src="HG-logo.png" alt="Logo HG Club de Lucha" class="w-11 h-11 object-contain rounded-lg">
+                        <div>
+                            <span class="font-display font-bold text-xl text-white block leading-none">HG CLUB DE LUCHA</span>
+                            <span class="text-[11px] text-gold-400 uppercase tracking-widest">Villaverde · Madrid</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-zinc-400 leading-relaxed mb-4">
+                        Club deportivo especializado en lucha, artes marciales y deportes de contacto en Madrid sur. Disciplina, técnica y compañerismo.
+                    </p>
+                    <div class="inline-flex items-center gap-2 bg-carbon-900 border border-zinc-800 px-3 py-1.5 rounded-lg">
+                        <span class="text-gold-400 text-xs"><i class="fa-solid fa-star"></i> 4,8</span>
+                        <span class="text-xs text-zinc-400">· 21 reseñas en Google</span>
+                    </div>
+                </div>
+
+                <!-- Columna 2: Enlaces Rápidos -->
+                <div>
+                    <h4 class="font-display font-bold uppercase tracking-wider text-white text-base mb-4">Navegación</h4>
+                    <ul class="space-y-2.5 text-sm text-zinc-400">
+                        <li><a href="#inicio" class="hover:text-white transition-colors">Inicio</a></li>
+                        <li><a href="#disciplinas" class="hover:text-white transition-colors">Disciplinas y Clases</a></li>
+                        <li><a href="#horarios" class="hover:text-white transition-colors">Horarios Semanales</a></li>
+                        <li><a href="#resenas" class="hover:text-white transition-colors">Opiniones de Alumnos</a></li>
+                        <li><a href="#faq" class="hover:text-white transition-colors">Preguntas Frecuentes</a></li>
+                        <li><a href="#ubicacion" class="hover:text-white transition-colors">Ubicación y Contacto</a></li>
+                        <li><a href="#contacto-form" class="text-gold-400 hover:underline font-medium">Reservar Clase de Prueba</a></li>
+                    </ul>
+                </div>
+
+                <!-- Columna 3: Horarios Resumidos -->
+                <div>
+                    <h4 class="font-display font-bold uppercase tracking-wider text-white text-base mb-4">Horario de Apertura</h4>
+                    <ul class="space-y-2.5 text-sm text-zinc-400">
+                        <li class="flex justify-between">
+                            <span>Lunes – Viernes (Mañana):</span>
+                            <span class="text-zinc-200 font-medium">8:45 – 10:00</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>Lunes – Viernes (Tarde):</span>
+                            <span class="text-zinc-200 font-medium">17:00 – 22:00</span>
+                        </li>
+                        <li class="flex justify-between pt-1 border-t border-zinc-800/80">
+                            <span>Sábado y Domingo:</span>
+                            <span class="text-crimson-500 font-medium">Cerrado</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Columna 4: Contacto y Dirección -->
+                <div>
+                    <h4 class="font-display font-bold uppercase tracking-wider text-white text-base mb-4">Contacto Directo</h4>
+                    <ul class="space-y-3 text-sm text-zinc-400">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-location-dot text-crimson-500 mt-1"></i>
+                            <span>C. de Villajoyosa, 77 (posterior, local 2), Villaverde, 28041 Madrid</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-phone text-crimson-500"></i>
+                            <a href="tel:+34614107618" class="text-zinc-200 hover:text-white font-medium">614 10 76 18</a>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-map-pin text-gold-400"></i>
+                            <a href="https://maps.app.goo.gl/4L3gsQR6T6hXuqx27" target="_blank" rel="noopener noreferrer" class="hover:text-white underline">Ver ficha en Google Maps</a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+                <p>&copy; <span id="current-year"></span> HG Club de Lucha. Todos los derechos reservados.</p>
+                <p>Villaverde, 28041 Madrid · Plus Code: 9845+7R</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+    <a href="https://wa.me/34614107618?text=Hola%20HG%20Club%20de%20Lucha%2C%20ya%20he%20revisado%20las%20preguntas%20frecuentes%20y%20me%20gustar%C3%ADa%20reservar%20mi%20clase%20de%20prueba." 
+       target="_blank" 
+       rel="noopener noreferrer" 
+       aria-label="Contactar por WhatsApp con HG Club de Lucha"
+       class="fixed bottom-5 right-5 z-40 group flex items-center gap-3 bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-3.5 rounded-full shadow-2xl shadow-emerald-950/80 transition-all hover:scale-105">
+        <i class="fa-brands fa-whatsapp text-2xl"></i>
+        <span class="hidden sm:inline-block font-semibold text-sm pr-1">¿Hablamos por WhatsApp?</span>
+    </a>
+
+    <!-- BOTÓN FLOTANTE + POP-UP DE INSTAGRAM (Esquina inferior izquierda) -->
+    <div id="ig-widget-container" class="fixed bottom-5 left-5 z-40">
+        <!-- Tarjeta Pop-up oculta por defecto -->
+        <div id="ig-popup" class="hidden mb-3 w-72 sm:w-80 bg-carbon-900/95 backdrop-blur-md border border-zinc-700/90 rounded-2xl p-4 shadow-2xl shadow-black/80 transition-all duration-300 transform origin-bottom-left scale-95 opacity-0">
+            <div class="flex items-center justify-between pb-3 mb-3 border-b border-zinc-800">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-full p-0.5 bg-gradient-to-tr from-amber-400 via-pink-500 to-purple-600 shrink-0">
+                        <img src="HG-logo.png" alt="HG Club de Lucha" class="w-full h-full object-contain bg-carbon-950 rounded-full p-1">
+                    </div>
+                    <div>
+                        <p class="font-display font-bold text-sm uppercase tracking-wide text-white leading-tight">HG Club de Lucha</p>
+                        <p class="text-xs text-zinc-400">@hg_clubdelucha</p>
+                    </div>
+                </div>
+                <button id="close-ig-popup" aria-label="Cerrar ventana de Instagram" class="text-zinc-400 hover:text-white p-1 rounded-lg transition-colors">
+                    <i class="fa-solid fa-xmark text-base"></i>
+                </button>
+            </div>
+
+            <p class="text-xs text-zinc-300 leading-relaxed mb-4">
+                Sigue el día a día en el tatami, vídeos de sparring, peleas del equipo y avisos del club en Villaverde.
+            </p>
+
+            <a href="https://www.instagram.com/hg_clubdelucha?lqvp=YzJqeWs2amtqbjky" 
+               target="_blank" 
+               rel="noopener noreferrer" 
+               class="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-amber-500 via-pink-600 to-purple-600 hover:opacity-95 text-white font-display font-bold uppercase tracking-wider text-xs py-3 px-4 rounded-xl shadow-lg transition-all">
+                <i class="fa-brands fa-instagram text-base"></i>
+                <span>Ver perfil en Instagram</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-80"></i>
+            </a>
+        </div>
+
+        <!-- Botón Disparador Flotante -->
+        <button id="ig-toggle-btn" 
+                type="button"
+                aria-expanded="false"
+                aria-controls="ig-popup"
+                aria-label="Abrir redes sociales de HG Club de Lucha"
+                class="group flex items-center gap-3 bg-gradient-to-tr from-amber-500 via-pink-600 to-purple-600 hover:brightness-110 text-white p-3.5 sm:px-4 sm:py-3.5 rounded-full shadow-2xl shadow-black/70 transition-all hover:scale-105">
+            <i class="fa-brands fa-instagram text-2xl"></i>
+            <span class="hidden sm:inline-block font-semibold text-sm pr-1">Síguenos</span>
+        </button>
+    </div>
+
+    <!-- SCRIPTS DE INTERACTIVIDAD -->
+    <script src="interactividad_js_hg_club_de_lucha.js"></script>
+</body>
+</html>
